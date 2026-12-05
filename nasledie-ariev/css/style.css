@@ -77,7 +77,7 @@ ul,ol{list-style:none}
   color:var(--text);
 }
 
-.nav{display:flex;align-items:center;gap:28px}
+.nav{display:flex;align-items:center;gap:clamp(14px, 2vw, 28px)}
 .nav__link{
   font-family:var(--font-head);
   font-size:0.78rem;
@@ -112,7 +112,10 @@ ul,ol{list-style:none}
   display:none;
   flex-direction:column;
   gap:5px;
-  width:28px;
+  width:44px;
+  height:44px;
+  padding:0 8px;
+  justify-content:center;
   cursor:pointer;
   z-index:110;
 }
@@ -334,21 +337,41 @@ ul,ol{list-style:none}
 }
 
 /* ═══ RESPONSIVE ═══ */
-@media(max-width:768px){
+/* Keep anchored sections clear of the fixed header. */
+:where(section[id]){scroll-margin-top:84px}
+:where(.nav__link,.burger,.hero__btns .btn):focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:4px;
+}
+.home .header{background:var(--bg);border-bottom:1px solid var(--border)}
+.home .hero__btns .btn{min-height:44px;text-align:center}
+.home .hero__btns .btn--primary{color:#2c1e0f;background:#d4af37}
+.home .hero__btns .btn--primary:hover{background:#e8c968}
+.home .hero__btns .btn--ghost{color:var(--bg);border-color:#d4af37}
+.home .hero__btns .btn--ghost:hover{color:var(--text);background:var(--gold-light)}
+
+@media(max-width:900px){
   .nav{
     position:fixed;
     top:0;left:0;right:0;bottom:0;
     background:rgba(245,240,232,0.98);
     flex-direction:column;
-    justify-content:center;
-    gap:24px;
+    justify-content:flex-start;
+    gap:8px;
+    padding:76px 20px 24px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    visibility:hidden;
     transform:translateX(100%);
     transition:transform var(--transition);
     z-index:105;
   }
-  .nav.active{transform:translateX(0)}
-  .nav__link{font-size:1.1rem}
-  .burger{display:flex}
+  .nav.active{visibility:visible;transform:translateX(0)}
+  .nav__link{display:grid;place-items:center;min-height:44px;padding:8px 16px;font-size:1rem}
+  .burger{display:flex;position:relative}
+  body.nav-open{overflow:hidden}
+}
+@media(max-width:768px){
   .cards-grid--2,.cards-grid--3{grid-template-columns:1fr}
   .container{padding:0 16px}
   .content-block{margin-bottom:40px}

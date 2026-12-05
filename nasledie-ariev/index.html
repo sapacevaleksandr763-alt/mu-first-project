@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
   <style>
     /* ═══ PARTICLES BG ═══ */
     .particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -29,43 +29,21 @@
 
     /* ═══ HERO ═══ */
     .hero{
-      min-height:100vh;display:flex;align-items:center;
+      min-height:min(740px, 90svh);display:flex;align-items:center;
       position:relative;overflow:hidden;
     }
     .hero__bg{
       position:absolute;inset:0;
-      background:url('images/hero-volkhv-phoenix.png') center/cover no-repeat;
-      filter:brightness(0.45) saturate(0.7);
-      transform:scale(1.05);
-      animation:heroZoom 20s ease-in-out infinite alternate;
+      background:#302418 url('images/hero-volkhv-phoenix.png') 62% center/cover no-repeat;
     }
-    @keyframes heroZoom{from{transform:scale(1.05)}to{transform:scale(1.15)}}
     .hero__overlay{
       position:absolute;inset:0;
-      background:linear-gradient(to bottom,rgba(30,20,10,0.3) 0%,rgba(30,20,10,0) 30%,rgba(245,240,232,1) 100%);
-    }
-    .hero__vignette{
-      position:absolute;inset:0;
-      background:radial-gradient(ellipse at center,transparent 40%,rgba(30,20,10,0.5) 100%);
+      background:linear-gradient(90deg,rgba(28,20,13,.95),rgba(28,20,13,.84) 38%,rgba(28,20,13,.28) 100%);
     }
     .hero__content{
       position:relative;z-index:2;
-      padding:160px 0 100px;max-width:720px;
+      padding-block:125px 76px;
     }
-    .hero__badge{
-      display:inline-flex;align-items:center;gap:8px;
-      background:rgba(0,0,0,0.35);
-      border:1px solid rgba(201,168,76,0.4);
-      border-radius:24px;padding:8px 20px;
-      font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
-      color:var(--gold);margin-bottom:24px;
-      animation:fadeInUp 1s ease 0.2s both;
-    }
-    .hero__badge::before{
-      content:'';width:8px;height:8px;background:var(--gold);border-radius:50%;
-      animation:pulse 2s ease infinite;
-    }
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
     .hero__title{
       font-family:var(--font-head);
       font-size:clamp(2.6rem,6vw,4.2rem);
@@ -86,29 +64,6 @@
       animation:fadeInUp 1s ease 0.6s both;
     }
     .hero__btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeInUp 1s ease 0.8s both}
-    .hero__scroll{
-      position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-      z-index:2;text-align:center;
-      animation:fadeInUp 1s ease 1.2s both;
-    }
-    .hero__scroll-text{font-size:0.65rem;color:var(--text-muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px}
-    .hero__scroll-arrow{
-      width:20px;height:32px;border:2px solid rgba(201,168,76,0.3);border-radius:10px;
-      margin:0 auto;position:relative;
-    }
-    .hero__scroll-arrow::after{
-      content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);
-      width:3px;height:8px;background:var(--gold);border-radius:2px;
-      animation:scrollBounce 2s ease infinite;
-    }
-    @keyframes scrollBounce{0%,100%{top:6px;opacity:1}50%{top:16px;opacity:0.3}}
-    .hero__zvezda{
-      position:absolute;right:6%;bottom:18%;z-index:2;
-      width:200px;height:200px;opacity:0.1;pointer-events:none;
-      animation:rotateZvezda 80s linear infinite;
-    }
-    @keyframes rotateZvezda{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
     /* ═══ ANIMATIONS ═══ */
     @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
     .reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
@@ -415,12 +370,18 @@
       .interactive-grid{grid-template-columns:1fr}
       .about-content{grid-template-columns:1fr}
       .stats-grid{grid-template-columns:repeat(2,1fr)}
-      .hero__zvezda{width:100px;height:100px;right:4%;bottom:12%}
+      .hero__content{padding-block:108px 48px}
+      .hero__overlay{background:linear-gradient(90deg,rgba(28,20,13,.94),rgba(28,20,13,.72))}
+      .hero__sub{font-size:1rem;margin-bottom:24px}
+      .hero__btns{gap:10px}
       .tg-cta{padding:32px 20px}
       .floating-tg{width:48px;height:48px;bottom:20px;right:20px}
       .azbuka-matrix__grid{gap:3px}
       .azbuka-matrix__msg{padding:18px 16px}
       .lessons-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero__title,.hero__sub,.hero__btns{animation:none}
     }
     @media(max-width:480px){
       .explore-grid{grid-template-columns:1fr}
@@ -442,7 +403,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/111247766" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<body>
+<body class="home">
 
   <!-- Floating particles -->
   <div class="particles" id="particles"></div>
@@ -453,16 +414,15 @@
         <span class="logo__symbol">᛭</span>
         <span class="logo__text">Путь Предков</span>
       </a>
-      <nav class="nav" id="nav">
-        <a href="landing.html" class="nav__link">Визитка</a>
-        <a href="#explore" class="nav__link">База Знаний</a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#explore" class="nav__link">База знаний</a>
         <a href="#interactive" class="nav__link">Интерактивы</a>
-        <a href="#azbuka" class="nav__link">Азбука</a>
-        <a href="#lessons" class="nav__link">Уроки</a>
-        <a href="pages/masterskaya.html" class="nav__link">Ведическая Мастерская</a>
-        <a href="https://t.me/nasledieariev" target="_blank" class="nav__link nav__link--cta">Telegram ↗</a>
+        <a href="#lessons" class="nav__link">Курсы</a>
+        <a href="pages/masterskaya.html" class="nav__link">Мастерская</a>
+        <a href="pages/about.html" class="nav__link">Об авторе</a>
+        <a href="https://t.me/nasledieariev" target="_blank" rel="noopener" class="nav__link nav__link--cta">Telegram</a>
       </nav>
-      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      <button type="button" class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -470,23 +430,14 @@
   <section class="hero">
     <div class="hero__bg"></div>
     <div class="hero__overlay"></div>
-    <div class="hero__vignette"></div>
     <div class="container hero__content">
-      <div class="hero__badge">
-        Славянская культура · Живое наследие
-      </div>
-      <h1 class="hero__title">Наследие<br /><em>Ариев</em></h1>
-      <p class="hero__sub">Боги, руны, обряды, обереги — живая мудрость предков. Интерактивные квизы, гадания, славянский календарь и энциклопедия древних знаний.</p>
+      <h1 class="hero__title">Наследие <em>Ариев</em></h1>
+      <p class="hero__sub">Авторский проект Александра Сапачёва о славянской культуре. Изучай традиции, пользуйся календарём и выбирай курс по интересующей теме.</p>
       <div class="hero__btns">
-        <a href="pages/quiz-chertog.html" class="btn btn--primary">Узнай свой Чертог →</a>
-        <a href="#explore" class="btn btn--ghost">Исследовать</a>
-        <a href="landing.html" class="btn btn--ghost" style="border-color:rgba(201,168,76,0.5)">Об авторе проекта →</a>
+        <a href="#explore" class="btn btn--primary">Начать знакомство</a>
+        <a href="#interactive" class="btn btn--ghost">Попробовать интерактив</a>
+        <a href="#lessons" class="btn btn--ghost">Посмотреть курсы</a>
       </div>
-    </div>
-    <img src="images/zvezda-rusi.png" alt="" class="hero__zvezda" />
-    <div class="hero__scroll">
-      <div class="hero__scroll-text">Листай вниз</div>
-      <div class="hero__scroll-arrow"></div>
     </div>
   </section>
 
@@ -906,6 +857,7 @@
         <a href="pages/runes.html">Руны</a>
         <a href="pages/vedas.html">Веды</a>
         <a href="pages/blog.html">Блог</a>
+        <a href="videos.html">Видео</a>
         <a href="pages/about.html">Об авторе</a>
         <a href="https://t.me/nasledieariev" target="_blank">Telegram</a>
       </nav>
@@ -919,7 +871,7 @@
     <span class="floating-tg__pulse"></span>
   </a>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=4"></script>
   <script>
   /* ═══ SCROLL REVEAL ═══ */
   var revealEls=document.querySelectorAll('.reveal');

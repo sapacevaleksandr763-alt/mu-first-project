@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=3" />
+  <link rel="stylesheet" href="../css/style.css?v=4" />
   <link rel="stylesheet" href="../css/pages.css?v=3" />
   <style>
     .shop-info{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;background:var(--bg-2);border-radius:var(--radius);padding:28px 32px;margin-bottom:32px;border:1px solid var(--border)}
@@ -94,14 +94,15 @@
   <header class="header scrolled" id="header">
     <div class="container header__inner">
       <a href="../index.html" class="logo"><span class="logo__symbol">&#x16ED;</span><span class="logo__text">Путь Предков</span></a>
-      <nav class="nav" id="nav">
-        <a href="../index.html" class="nav__link">Главная</a>
-        <a href="../index.html#explore" class="nav__link">База Знаний</a>
-        <a href="../index.html#lessons" class="nav__link">Уроки</a>
-        <a href="masterskaya.html" class="nav__link nav__link--active">Ведическая Мастерская</a>
-        <a href="https://t.me/nasledieariev" target="_blank" class="nav__link nav__link--cta">Telegram</a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="../index.html#explore" class="nav__link">База знаний</a>
+        <a href="../index.html#interactive" class="nav__link">Интерактивы</a>
+        <a href="../index.html#lessons" class="nav__link">Курсы</a>
+        <a href="masterskaya.html" class="nav__link nav__link--active" aria-current="page">Мастерская</a>
+        <a href="about.html" class="nav__link">Об авторе</a>
+        <a href="https://t.me/nasledieariev" target="_blank" rel="noopener" class="nav__link nav__link--cta">Telegram</a>
       </nav>
-      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      <button type="button" class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -216,7 +217,7 @@
       <p class="footer__copy">© 2026 Александр Сапачёв · Наследие Ариев</p>
     </div>
   </footer>
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=4"></script>
   <script>
   (function(){
     var API = '/api/shop';
