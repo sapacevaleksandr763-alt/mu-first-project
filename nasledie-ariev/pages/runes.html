@@ -32,13 +32,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px 24px;
-      transition: all var(--transition);
       text-align: center;
-    }
-    .rune-card:hover {
-      border-color: rgba(201,168,76,0.45);
-      box-shadow: 0 6px 32px rgba(0,0,0,0.4);
-      transform: translateY(-2px);
     }
     .rune-card__symbol {
       font-size: 3.6rem;
@@ -61,7 +55,7 @@
       margin-bottom: 12px;
     }
     .rune-card__meaning {
-      font-size: 0.85rem;
+      font-size: 1rem;
       color: var(--text);
       font-weight: 500;
       margin-bottom: 10px;
@@ -69,7 +63,7 @@
       border-bottom: 1px solid var(--border);
     }
     .rune-card__desc {
-      font-size: 0.84rem;
+      font-size: 1rem;
       color: var(--text-muted);
       line-height: 1.7;
       margin-bottom: 14px;
@@ -83,22 +77,24 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 5px 14px;
-      font-size: 0.74rem;
+      font-size: 0.875rem;
     }
     .rune-card__assoc-label {
       color: var(--gold);
-      opacity: 0.7;
+
     }
     .rune-card__assoc-val {
       color: var(--text-muted);
     }
     .aett-section {
       margin-bottom: 56px;
+      scroll-margin-top: 92px;
     }
     .aett-label {
       display: flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 8px 14px;
       margin-bottom: 8px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
@@ -121,6 +117,22 @@
       font-weight: 600;
       background: rgba(201,168,76,0.12);
       color: var(--gold);
+    }
+
+    .rune-index { margin: 0 auto 36px; max-width: 760px; }
+    .rune-index ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .rune-index a {
+      display: flex; flex-direction: column; justify-content: center;
+      min-height: 56px; padding: 8px 16px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg-2); color: var(--text); font-weight: 700;
+    }
+    .rune-index a:hover, .rune-index a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+    .rune-index a span { color: var(--text-muted); font-weight: 400; font-size: 0.875rem; }
+    @media (max-width: 480px) {
+      .rune-index ul { grid-template-columns: 1fr; }
+      .rune-index a { flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; }
+      .rune-card { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -174,11 +186,19 @@
         <p>Руны — не просто буквы. Это священные знаки, каждый из которых несёт в себе силу и смысл. Старший Футарк — древнейший рунический алфавит, состоящий из 24 рун, разделённых на три атта (группы по восемь). Предки использовали руны для письма, магии, гадания и обращения к богам. Каждая руна — это ключ к пониманию одного из законов мироздания.</p>
       </div>
 
+      <nav class="rune-index" aria-label="Группы рун">
+        <ul>
+          <li><a href="#first-aett">Первый атт<span>Руны 1–8</span></a></li>
+          <li><a href="#second-aett">Второй атт<span>Руны 9–16</span></a></li>
+          <li><a href="#third-aett">Третий атт<span>Руны 17–24</span></a></li>
+        </ul>
+      </nav>
+
       <!-- ═══ ПЕРВЫЙ АТТ — Атт Фрейи ═══ -->
-      <div class="aett-section">
+      <div class="aett-section" id="first-aett">
         <div class="aett-label">
           <span class="aett-label__icon">ᚠ</span>
-          <span class="aett-label__text">Первый Атт — Атт Фрейи</span>
+          <h2 class="aett-label__text">Первый Атт — Атт Фрейи</h2>
           <span class="aett-label__tag">Руны 1–8</span>
         </div>
 
@@ -186,7 +206,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚠ</span>
-            <div class="rune-card__name">Феху (Fehu)</div>
+            <h3 class="rune-card__name">Феху (Fehu)</h3>
             <div class="rune-card__translit">Феу / Скот</div>
             <div class="rune-card__meaning">Богатство, изобилие, достаток</div>
             <p class="rune-card__desc">Руна материального благополучия и жизненной энергии. Символизирует не только имущество, но и способность его приумножать. Учит, что истинное богатство — в умении делиться и пускать ресурсы в оборот.</p>
@@ -198,7 +218,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚢ</span>
-            <div class="rune-card__name">Уруз (Uruz)</div>
+            <h3 class="rune-card__name">Уруз (Uruz)</h3>
             <div class="rune-card__translit">Ур / Тур (дикий бык)</div>
             <div class="rune-card__meaning">Сила, здоровье, мощь</div>
             <p class="rune-card__desc">Руна первобытной силы и неукротимой энергии. Символизирует дикого тура — мощь природы, которую невозможно приручить. Указывает на внутренние резервы и способность к исцелению.</p>
@@ -210,7 +230,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚦ</span>
-            <div class="rune-card__name">Турисаз (Thurisaz)</div>
+            <h3 class="rune-card__name">Турисаз (Thurisaz)</h3>
             <div class="rune-card__translit">Турисаз / Шип</div>
             <div class="rune-card__meaning">Защита, врата, сила хаоса</div>
             <p class="rune-card__desc">Руна Тора и его молота Мьёльнира. Обоюдоострая сила — защищает своих и разрушает врагов. Молот бьёт по границе между порядком и хаосом. Призывает к осторожности перед действием.</p>
@@ -222,7 +242,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚨ</span>
-            <div class="rune-card__name">Ансуз (Ansuz)</div>
+            <h3 class="rune-card__name">Ансуз (Ansuz)</h3>
             <div class="rune-card__translit">Ансуз / Бог (Один)</div>
             <div class="rune-card__meaning">Мудрость, слово, знание</div>
             <p class="rune-card__desc">Руна Одина — бога мудрости, поэзии и рун. Символизирует божественное вдохновение, дар речи и передачу знаний. Указывает на наставника, послание или откровение, которое изменит путь.</p>
@@ -234,7 +254,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚱ</span>
-            <div class="rune-card__name">Райдо (Raidho)</div>
+            <h3 class="rune-card__name">Райдо (Raidho)</h3>
             <div class="rune-card__translit">Райдо / Путь</div>
             <div class="rune-card__meaning">Путешествие, движение, порядок</div>
             <p class="rune-card__desc">Руна пути — как физического, так и духовного. Символизирует колесо судьбы и ритм жизни. Учит, что важен не только пункт назначения, но и сам путь. Указывает на правильное направление.</p>
@@ -246,7 +266,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚲ</span>
-            <div class="rune-card__name">Кеназ (Kenaz)</div>
+            <h3 class="rune-card__name">Кеназ (Kenaz)</h3>
             <div class="rune-card__translit">Кеназ / Факел</div>
             <div class="rune-card__meaning">Огонь, творчество, озарение</div>
             <p class="rune-card__desc">Руна контролируемого огня — факела, освещающего тьму. Символизирует ремесло, творческую энергию и ясность видения. Огонь кузнеца, преображающий сырой металл в оружие и украшение.</p>
@@ -258,7 +278,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚷ</span>
-            <div class="rune-card__name">Гебо (Gebo)</div>
+            <h3 class="rune-card__name">Гебо (Gebo)</h3>
             <div class="rune-card__translit">Гебо / Дар</div>
             <div class="rune-card__meaning">Дар, партнёрство, обмен</div>
             <p class="rune-card__desc">Руна равноценного обмена и священного дара. Форма руны (X) — перекрёсток, где встречаются два пути. Каждый дар требует ответного дара — закон взаимности, на котором строятся отношения между людьми и богами.</p>
@@ -270,7 +290,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚹ</span>
-            <div class="rune-card__name">Вуньо (Wunjo)</div>
+            <h3 class="rune-card__name">Вуньо (Wunjo)</h3>
             <div class="rune-card__translit">Вуньо / Радость</div>
             <div class="rune-card__meaning">Радость, гармония, совершенство</div>
             <p class="rune-card__desc">Руна радости и исполнения желаний. Завершает первый атт — цикл от богатства к счастью. Символизирует состояние, когда все элементы жизни находятся в равновесии. Флаг клана, под которым все едины.</p>
@@ -284,10 +304,10 @@
       </div>
 
       <!-- ═══ ВТОРОЙ АТТ — Атт Хеймдалля ═══ -->
-      <div class="aett-section">
+      <div class="aett-section" id="second-aett">
         <div class="aett-label">
           <span class="aett-label__icon">ᚺ</span>
-          <span class="aett-label__text">Второй Атт — Атт Хеймдалля</span>
+          <h2 class="aett-label__text">Второй Атт — Атт Хеймдалля</h2>
           <span class="aett-label__tag">Руны 9–16</span>
         </div>
 
@@ -295,7 +315,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚺ</span>
-            <div class="rune-card__name">Хагалаз (Hagalaz)</div>
+            <h3 class="rune-card__name">Хагалаз (Hagalaz)</h3>
             <div class="rune-card__translit">Хагалаз / Град</div>
             <div class="rune-card__meaning">Разрушение, стихия, трансформация</div>
             <p class="rune-card__desc">Руна града и неконтролируемых стихийных сил. Разрушает старое, чтобы освободить место для нового. Болезненная, но необходимая перемена. После града поле удобряется — и даёт лучший урожай.</p>
@@ -307,7 +327,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᚾ</span>
-            <div class="rune-card__name">Наутиз (Nauthiz)</div>
+            <h3 class="rune-card__name">Наутиз (Nauthiz)</h3>
             <div class="rune-card__translit">Наутиз / Нужда</div>
             <div class="rune-card__meaning">Нужда, ограничение, терпение</div>
             <p class="rune-card__desc">Руна необходимости и стеснённых обстоятельств. Огонь, добытый трением — из нужды рождается изобретательность. Учит находить силу в ограничениях и видеть уроки в трудностях.</p>
@@ -319,7 +339,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛁ</span>
-            <div class="rune-card__name">Иса (Isa)</div>
+            <h3 class="rune-card__name">Иса (Isa)</h3>
             <div class="rune-card__translit">Иса / Лёд</div>
             <div class="rune-card__meaning">Лёд, застой, концентрация</div>
             <p class="rune-card__desc">Руна льда и неподвижности. Время остановки, когда нужно замереть и собрать силы. Лёд сковывает, но и сохраняет. Период для самоанализа, медитации и внутренней работы перед новым рывком.</p>
@@ -331,7 +351,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛃ</span>
-            <div class="rune-card__name">Йера (Jera)</div>
+            <h3 class="rune-card__name">Йера (Jera)</h3>
             <div class="rune-card__translit">Йера / Год (урожай)</div>
             <div class="rune-card__meaning">Урожай, цикл, награда за труд</div>
             <p class="rune-card__desc">Руна годового цикла и заслуженного урожая. Что посеешь — то пожнёшь, но не сразу. Терпеливый труд приносит плоды в своё время. Руна справедливого воздаяния и природного ритма.</p>
@@ -343,7 +363,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛇ</span>
-            <div class="rune-card__name">Эйваз (Eihwaz)</div>
+            <h3 class="rune-card__name">Эйваз (Eihwaz)</h3>
             <div class="rune-card__translit">Эйваз / Тис</div>
             <div class="rune-card__meaning">Мировое Древо, стойкость, связь миров</div>
             <p class="rune-card__desc">Руна тисового дерева — Мирового Древа Иггдрасиль. Тис одновременно ядовит и вечнозелён — символ жизни в смерти. Связывает все три мира. Даёт силу противостоять любым испытаниям.</p>
@@ -355,7 +375,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛈ</span>
-            <div class="rune-card__name">Перт (Perthro)</div>
+            <h3 class="rune-card__name">Перт (Perthro)</h3>
             <div class="rune-card__translit">Перт / Кубок жребия</div>
             <div class="rune-card__meaning">Тайна, судьба, скрытое знание</div>
             <p class="rune-card__desc">Самая загадочная руна Футарка. Символизирует сосуд, из которого бросают жребий — судьбу, которую нельзя полностью контролировать. Руна тайных знаний, интуиции и того, что скрыто от глаз.</p>
@@ -367,7 +387,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛉ</span>
-            <div class="rune-card__name">Альгиз (Algiz)</div>
+            <h3 class="rune-card__name">Альгиз (Algiz)</h3>
             <div class="rune-card__translit">Альгиз / Защита</div>
             <div class="rune-card__meaning">Защита, оберег, связь с высшим</div>
             <p class="rune-card__desc">Могущественнейшая защитная руна. Форма напоминает человека с поднятыми руками — жест обращения к богам. Или рога лося, готового к обороне. Создаёт щит между носителем и враждебными силами.</p>
@@ -379,7 +399,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛊ</span>
-            <div class="rune-card__name">Совило (Sowilo)</div>
+            <h3 class="rune-card__name">Совило (Sowilo)</h3>
             <div class="rune-card__translit">Совило / Солнце</div>
             <div class="rune-card__meaning">Солнце, победа, целостность</div>
             <p class="rune-card__desc">Руна солнца — высшей победы света над тьмой. Молния, рассекающая тучи. Даёт ясность, энергию и силу воли. Завершает второй атт торжеством — после разрушений и испытаний приходит свет.</p>
@@ -393,10 +413,10 @@
       </div>
 
       <!-- ═══ ТРЕТИЙ АТТ — Атт Тюра ═══ -->
-      <div class="aett-section">
+      <div class="aett-section" id="third-aett">
         <div class="aett-label">
           <span class="aett-label__icon">ᛏ</span>
-          <span class="aett-label__text">Третий Атт — Атт Тюра</span>
+          <h2 class="aett-label__text">Третий Атт — Атт Тюра</h2>
           <span class="aett-label__tag">Руны 17–24</span>
         </div>
 
@@ -404,7 +424,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛏ</span>
-            <div class="rune-card__name">Тейваз (Tiwaz)</div>
+            <h3 class="rune-card__name">Тейваз (Tiwaz)</h3>
             <div class="rune-card__translit">Тейваз / Тюр</div>
             <div class="rune-card__meaning">Воин, справедливость, жертва</div>
             <p class="rune-card__desc">Руна бога Тюра — воина, пожертвовавшего рукой ради общего блага. Символ стрелы, направленной вверх. Учит, что за победу нужно платить, а справедливость требует мужества и самоотречения.</p>
@@ -416,7 +436,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛒ</span>
-            <div class="rune-card__name">Беркана (Berkano)</div>
+            <h3 class="rune-card__name">Беркана (Berkano)</h3>
             <div class="rune-card__translit">Беркана / Берёза</div>
             <div class="rune-card__meaning">Рождение, рост, женское начало</div>
             <p class="rune-card__desc">Руна берёзы — священного дерева обновления. Символизирует материнство, плодородие и новые начинания. Берёза первой заселяет пустоши — руна говорит о способности расти даже на пустом месте.</p>
@@ -428,7 +448,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛖ</span>
-            <div class="rune-card__name">Эваз (Ehwaz)</div>
+            <h3 class="rune-card__name">Эваз (Ehwaz)</h3>
             <div class="rune-card__translit">Эваз / Конь</div>
             <div class="rune-card__meaning">Движение, доверие, партнёрство</div>
             <p class="rune-card__desc">Руна коня — верного спутника воина и шамана. Конь Одина Слейпнир переносил между мирами. Символизирует гармоничное движение, доверие между всадником и конём, прогресс через сотрудничество.</p>
@@ -440,7 +460,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛗ</span>
-            <div class="rune-card__name">Манназ (Mannaz)</div>
+            <h3 class="rune-card__name">Манназ (Mannaz)</h3>
             <div class="rune-card__translit">Манназ / Человек</div>
             <div class="rune-card__meaning">Человек, разум, самопознание</div>
             <p class="rune-card__desc">Руна человека и человечества. Символизирует разум, самосознание и связь с родом. Два зеркальных элемента — внутренний и внешний мир, мужское и женское. Учит познавать себя через взаимодействие с другими.</p>
@@ -452,7 +472,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛚ</span>
-            <div class="rune-card__name">Лагуз (Laguz)</div>
+            <h3 class="rune-card__name">Лагуз (Laguz)</h3>
             <div class="rune-card__translit">Лагуз / Вода</div>
             <div class="rune-card__meaning">Вода, интуиция, поток</div>
             <p class="rune-card__desc">Руна воды — стихии, которая всегда находит путь. Символизирует интуицию, подсознание и женскую мудрость. Вода очищает, исцеляет и несёт тайные знания. Учит доверять течению жизни.</p>
@@ -464,7 +484,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛜ</span>
-            <div class="rune-card__name">Ингуз (Ingwaz)</div>
+            <h3 class="rune-card__name">Ингуз (Ingwaz)</h3>
             <div class="rune-card__translit">Ингуз / Инг (бог)</div>
             <div class="rune-card__meaning">Плодородие, потенциал, завершение</div>
             <p class="rune-card__desc">Руна бога Инга (Фрейра) — бога плодородия и мира. Символизирует семя, в котором заключена вся сила будущего дерева. Период накопления и созревания. Когда Ингуз завершается — начинается взрывной рост.</p>
@@ -476,7 +496,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛞ</span>
-            <div class="rune-card__name">Дагаз (Dagaz)</div>
+            <h3 class="rune-card__name">Дагаз (Dagaz)</h3>
             <div class="rune-card__translit">Дагаз / День</div>
             <div class="rune-card__meaning">Рассвет, прорыв, пробуждение</div>
             <p class="rune-card__desc">Руна нового дня и великого прорыва. Форма — бабочка или песочные часы, точка перехода между ночью и днём. Символизирует момент просветления, когда тьма мгновенно сменяется светом. Необратимая трансформация.</p>
@@ -488,7 +508,7 @@
 
           <div class="rune-card">
             <span class="rune-card__symbol">ᛟ</span>
-            <div class="rune-card__name">Отала (Othala)</div>
+            <h3 class="rune-card__name">Отала (Othala)</h3>
             <div class="rune-card__translit">Отала / Наследие</div>
             <div class="rune-card__meaning">Род, наследие, родовая земля</div>
             <p class="rune-card__desc">Последняя руна Футарка — руна рода и наследия предков. Символизирует родовую землю, семейные традиции и духовное наследство. Замыкает круг: от богатства (Феху) к корням (Отала). Всё, что мы имеем, — дар предков.</p>
