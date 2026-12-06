@@ -63,21 +63,24 @@
     xhr.open('GET', API + '?course=' + encodeURIComponent(COURSE) + '&t=' + Date.now(), true);
     xhr.timeout = 30000;
     xhr.onload = function(){
+      var loaded = false;
       if(xhr.status === 200){
         try {
           var serverData = JSON.parse(xhr.responseText);
+          if(!serverData || typeof serverData !== 'object') throw new Error('Invalid lesson response');
           lessonsCache = mergeLessons(serverData, local);
           localSave(lessonsCache);
+          loaded = true;
           var localOnlyKeys = Object.keys(local).filter(function(k){ return !serverData[k]; });
           if(localOnlyKeys.length > 0){
             localOnlyKeys.forEach(function(k){ syncToServer(k, local[k]); });
           }
         } catch(e){ lessonsCache = local; }
       } else { lessonsCache = local; }
-      if(cb) cb(lessonsCache);
+      if(cb) cb(loaded);
     };
-    xhr.onerror = function(){ lessonsCache = local; if(cb) cb(lessonsCache); };
-    xhr.ontimeout = function(){ lessonsCache = local; if(cb) cb(lessonsCache); };
+    xhr.onerror = function(){ lessonsCache = local; if(cb) cb(false); };
+    xhr.ontimeout = function(){ lessonsCache = local; if(cb) cb(false); };
     xhr.send();
   }
 
@@ -349,6 +352,8 @@
     });
   }
 
+  var lessonServerLoaded = null;
+
   function buildModalContent(num){
     if(isPaidLesson(num) && !hasAccess(num)){
       buildPaywall(num);
@@ -405,6 +410,9 @@
       title.textContent = 'Урок ' + num;
       ce.innerHTML = ''; ce.classList.remove('has-content');
       tgBlock.style.display = '';
+      if(lessonServerLoaded === false){
+        tgBlock.querySelector('strong').textContent = 'Не удалось загрузить урок с сервера.';
+      }
       if(tgBtn) tgBtn.style.display = '';
     }
 
@@ -748,12 +756,12 @@
       }
     });
   }
-  function hideLoadingState(){
+  function hideLoadingState(loaded){
     var items = document.querySelectorAll('.lesson-item');
     items.forEach(function(item){
       var status = item.querySelector('.lesson-item__status');
       if(status && status.textContent === 'Загрузка...'){
-        status.textContent = 'Ожидает публикации';
+        status.textContent = loaded ? 'Ожидает публикации' : 'Не удалось загрузить';
         status.style.opacity = '';
       }
     });
@@ -803,6 +811,19 @@
 
   addEditorStyles();
   showLoadingState();
-  loadLessonsFromServer(function(){ updateListStatuses(); hideLoadingState(); });
+  loadLessonsFromServer(function(loaded){
+    lessonServerLoaded = loaded;
+    updateListStatuses();
+    hideLoadingState(loaded);
+    if(!loaded){
+      var list = document.querySelector('.lessons-list');
+      if(!list) return;
+      var notice = document.createElement('p');
+      notice.setAttribute('role', 'status');
+      notice.className = 'course-load-status';
+      notice.textContent = 'Сервер уроков недоступен. Материалы, сохранённые в этом браузере, можно открыть. Для остальных попробуй обновить страницу позже.';
+      list.before(notice);
+    }
+  });
   addAdminToggle();
 })();

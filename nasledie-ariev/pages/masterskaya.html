@@ -121,11 +121,12 @@
       <div class="shop-info">
         <div class="shop-info__desc">Собрание книг по древним знаниям, традициям предков и славянской мудрости. Каждая книга доступна в формате PDF для скачивания после оплаты.</div>
         <div class="shop-info__stats">
-          <div class="shop-info__count" id="bookCount">0</div>
+          <div class="shop-info__count" id="bookCount">—</div>
           <div class="shop-info__label">книг</div>
         </div>
       </div>
 
+      <p id="bookListStatus" role="status">Загружаем каталог книг…</p>
       <div class="book-list" id="bookList"></div>
 
       <div style="text-align:center;padding:24px 0">
@@ -300,13 +301,23 @@
     function loadProducts(){
       var xhr = new XMLHttpRequest();
       xhr.open('GET', API + '/products?t=' + Date.now(), true);
+      var status = document.getElementById('bookListStatus');
+      xhr.timeout = 15000;
+      function showUnavailable(){
+        status.textContent = 'Не удалось загрузить каталог книг. Попробуй обновить страницу позже.';
+      }
       xhr.onload = function(){
-        if(xhr.status === 200){
-          try { products = JSON.parse(xhr.responseText); } catch(e){ products = []; }
-        }
+        if(xhr.status !== 200){ showUnavailable(); return; }
+        var result;
+        try { result = JSON.parse(xhr.responseText); }
+        catch(e){ showUnavailable(); return; }
+        if(!Array.isArray(result)){ showUnavailable(); return; }
+        products = result;
         renderList();
+        status.textContent = products.length ? '' : 'В каталоге пока нет книг.';
       };
-      xhr.onerror = function(){ renderList(); };
+      xhr.onerror = showUnavailable;
+      xhr.ontimeout = showUnavailable;
       xhr.send();
     }
 

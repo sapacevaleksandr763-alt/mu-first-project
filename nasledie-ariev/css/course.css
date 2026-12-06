@@ -51,3 +51,5 @@
   .lesson-modal__box{padding:40px 18px 24px;max-height:calc(100dvh - 24px)}
 }
 @media(prefers-reduced-motion:reduce){.lesson-modal__box{animation:none}}
+
+.course-load-status{margin:0 0 16px;padding:12px 16px;border-left:3px solid var(--gold-dark);background:var(--bg-2)}
