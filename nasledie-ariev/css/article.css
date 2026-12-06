@@ -1,0 +1,53 @@
+.article{max-width:720px;margin:0 auto}
+.article h2{font-family:var(--font-head);font-size:1.4rem;color:var(--text);margin:48px 0 16px;display:flex;align-items:center;gap:12px}
+.article h2 span{font-size:1.1rem}
+.article p{font-size:1.0625rem;color:var(--text);line-height:1.85;margin-bottom:16px}
+.article strong{color:var(--text)}
+.article blockquote{
+  margin:24px 0;padding:18px 24px;
+  background:rgba(184,148,46,0.06);border-left:3px solid var(--gold);
+  border-radius:0 var(--radius) var(--radius) 0;
+  font-size:1rem;color:var(--text-muted);line-height:1.8;font-style:italic;
+}
+.practice-card{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;margin:20px 0;
+}
+.practice-card__num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  font-family:var(--font-head);font-size:0.85rem;color:#fff;font-weight:900;
+  margin-bottom:12px;
+}
+.practice-card h3{font-family:var(--font-head);font-size:1rem;color:var(--text);margin-bottom:8px}
+.practice-card p{margin-bottom:8px}
+.practice-card__time{font-size:0.875rem;color:var(--text-muted);margin-bottom:8px}
+.article-nav{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+  padding:32px 0;border-top:1px solid var(--border);margin-top:48px;
+}
+.article-meta{
+  display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:24px;
+  font-size:0.82rem;color:var(--text-muted);
+}
+.article-meta__tag{
+  background:rgba(184,148,46,0.08);border:1px solid rgba(184,148,46,0.15);
+  border-radius:4px;padding:2px 10px;font-size:0.8rem;color:var(--text-muted);
+}
+
+.article h2[id]{scroll-margin-top:96px}
+.article-toc{
+  margin:28px 0;padding:20px 24px;
+  background:var(--bg-2);border:1px solid var(--border);
+  border-left:3px solid var(--gold);border-radius:var(--radius);
+}
+.article-toc__title{font-family:var(--font-head);font-weight:700}
+.article-toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:8px}
+.article-toc a{display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.article-toc a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.article blockquote a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+  .article-toc ul{grid-template-columns:1fr}
+  .practice-card,.article-toc,.article blockquote{padding:16px}
+}

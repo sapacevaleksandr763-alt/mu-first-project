@@ -14,46 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css?v=4" />
   <link rel="stylesheet" href="../css/pages.css?v=3" />
-  <style>
-    .article{max-width:720px;margin:0 auto}
-    .article h2{font-family:var(--font-head);font-size:1.4rem;color:var(--text);margin:48px 0 16px;display:flex;align-items:center;gap:12px}
-    .article h2 span{font-size:1.1rem}
-    .article h3{font-family:var(--font-head);font-size:1.05rem;color:var(--gold);margin:28px 0 10px}
-    .article p{font-size:0.95rem;color:var(--text-muted);line-height:1.85;margin-bottom:16px}
-    .article strong{color:var(--gold)}
-    .article blockquote{
-      margin:24px 0;padding:18px 24px;
-      background:rgba(184,148,46,0.06);border-left:3px solid var(--gold);
-      border-radius:0 var(--radius) var(--radius) 0;
-      font-size:0.9rem;color:var(--text-muted);line-height:1.8;font-style:italic;
-    }
-    .practice-card{
-      background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);
-      padding:28px;margin:20px 0;
-    }
-    .practice-card__num{
-      display:inline-flex;align-items:center;justify-content:center;
-      width:36px;height:36px;border-radius:50%;
-      background:linear-gradient(135deg,var(--gold),var(--gold-dark));
-      font-family:var(--font-head);font-size:0.85rem;color:#fff;font-weight:900;
-      margin-bottom:12px;
-    }
-    .practice-card h4{font-family:var(--font-head);font-size:1rem;color:var(--text);margin-bottom:8px}
-    .practice-card p{margin-bottom:8px}
-    .practice-card__time{font-size:0.75rem;color:var(--gold);margin-bottom:8px}
-    .article-nav{
-      display:flex;justify-content:space-between;align-items:center;
-      padding:32px 0;border-top:1px solid var(--border);margin-top:48px;
-    }
-    .article-meta{
-      display:flex;gap:16px;align-items:center;margin-bottom:32px;
-      font-size:0.82rem;color:var(--text-muted);
-    }
-    .article-meta__tag{
-      background:rgba(184,148,46,0.08);border:1px solid rgba(184,148,46,0.15);
-      border-radius:4px;padding:2px 10px;font-size:0.72rem;color:var(--gold);
-    }
-  </style>
+  <link rel="stylesheet" href="../css/article.css" />
 </head>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -97,11 +58,11 @@
 
   <main class="page-main">
     <div class="container">
-      <div class="article">
+      <article class="article">
 
         <div class="article-meta">
-          <span>12 июля 2026</span>
-          <span>·</span>
+          <time datetime="2026-07-12">12 июля 2026</time>
+          <span aria-hidden="true">·</span>
           <span>8 мин чтения</span>
           <span class="article-meta__tag">Практики</span>
           <span class="article-meta__tag">Для начинающих</span>
@@ -109,13 +70,23 @@
 
         <p>Как встроить мудрость предков в повседневную жизнь? Не нужно уходить в леса или сжигать требы на капище. Достаточно семи простых действий, которые наши предки совершали каждый день — и которые работают до сих пор.</p>
 
+        <nav class="article-toc" aria-labelledby="article-toc-title">
+          <div class="article-toc__title" id="article-toc-title">В этой статье</div>
+          <ul>
+            <li><a href="#morning">Утренние практики</a></li>
+            <li><a href="#daytime">Дневные практики</a></li>
+            <li><a href="#evening">Вечерние практики</a></li>
+            <li><a href="#why">Почему это работает</a></li>
+          </ul>
+        </nav>
+
         <blockquote>«Утро красит нежным светом стены древнего Кремля...» — но задолго до Кремля наши предки встречали рассвет иначе. С благодарностью к Яриле и осознанием нового дня как дара.</blockquote>
 
-        <h2><span>☀️</span> Утренние практики</h2>
+        <h2 id="morning"><span aria-hidden="true">☀️</span> Утренние практики</h2>
 
         <div class="practice-card">
           <div class="practice-card__num">1</div>
-          <h4>Славление Ярилы на рассвете</h4>
+          <h3>Славление Ярилы на рассвете</h3>
           <div class="practice-card__time">Время: сразу после пробуждения · 2 минуты</div>
           <p>Встань лицом к востоку (к окну, если дома). Подними ладони к солнцу и произнеси:</p>
           <blockquote>«Ярило-Солнце, свет мой ясный! Благодарю за новый день, за силу жизни, за тепло. Веди меня путём правды, дай мудрости и крепости Духа. Слава!»</blockquote>
@@ -124,7 +95,7 @@
 
         <div class="practice-card">
           <div class="practice-card__num">2</div>
-          <h4>Заговор на воду</h4>
+          <h3>Заговор на воду</h3>
           <div class="practice-card__time">Время: перед первым глотком воды · 1 минута</div>
           <p>Налей стакан чистой воды. Поднеси его к губам, но не пей. Скажи тихо (или мысленно):</p>
           <blockquote>«Водица-сестрица, чистая, светлая. Напитай тело здоровьем, ум — ясностью, душу — покоем. Во славу Рода моего.»</blockquote>
@@ -133,35 +104,35 @@
 
         <div class="practice-card">
           <div class="practice-card__num">3</div>
-          <h4>Босохождение (Заземление)</h4>
+          <h3>Босохождение (Заземление)</h3>
           <div class="practice-card__time">Время: утром · 3-5 минут</div>
           <p>Выйди босиком на траву, землю или даже на балкон. Постой, почувствуй связь с <strong>Матерью-Землёй</strong>. Предки никогда не ходили в обуви на толстой подошве — они знали, что земля даёт силу через стопы.</p>
           <p>Если нет возможности выйти на улицу — встань босиком на пол и представь, как из стоп прорастают корни, уходящие глубоко в землю.</p>
         </div>
 
-        <h2><span>🌿</span> Дневные практики</h2>
+        <h2 id="daytime"><span aria-hidden="true">🌿</span> Дневные практики</h2>
 
         <div class="practice-card">
           <div class="practice-card__num">4</div>
-          <h4>Правило трёх благодарностей</h4>
+          <h3>Правило трёх благодарностей</h3>
           <div class="practice-card__time">Время: в течение дня · по ситуации</div>
           <p>Три раза в день скажи «благодарю» вместо «спасибо». <strong>«Спасибо»</strong> = «спаси Бог» (просьба). <strong>«Благодарю»</strong> = «дарю тебе благо» (дар). Предки дарили благо в ответ на благо — это создаёт круговорот добра.</p>
         </div>
 
         <div class="practice-card">
           <div class="practice-card__num">5</div>
-          <h4>Осознанная трапеза</h4>
+          <h3>Осознанная трапеза</h3>
           <div class="practice-card__time">Время: обед · 1 минута перед едой</div>
           <p>Перед едой положи ладони над тарелкой и скажи:</p>
           <blockquote>«Благодарю Мать-Землю за пищу, благодарю тех, кто её вырастил, и тех, кто приготовил. Пусть эта еда станет силой для тела и ума.»</blockquote>
           <p>Это не молитва — это <strong>осознанность</strong>. Когда ты понимаешь, откуда пришла еда, ты ешь иначе. Меньше, медленнее, с удовольствием.</p>
         </div>
 
-        <h2><span>🌙</span> Вечерние практики</h2>
+        <h2 id="evening"><span aria-hidden="true">🌙</span> Вечерние практики</h2>
 
         <div class="practice-card">
           <div class="practice-card__num">6</div>
-          <h4>Очищение пространства</h4>
+          <h3>Очищение пространства</h3>
           <div class="practice-card__time">Время: вечер · 3 минуты</div>
           <p>Зажги свечу (лучше восковую, не парафиновую). Обойди комнату по часовой стрелке — по ходу Солнца. Предки называли это <strong>«обход посолонь»</strong>. Огонь очищает пространство от тяжёлой энергии, накопленной за день.</p>
           <p>Если нет свечи — открой окно на 5 минут. Свежий воздух — тоже очищение. <strong>Стрибог</strong> (бог ветра) уносит всё лишнее.</p>
@@ -169,28 +140,28 @@
 
         <div class="practice-card">
           <div class="practice-card__num">7</div>
-          <h4>Вечернее благодарение Роду</h4>
+          <h3>Вечернее благодарение Роду</h3>
           <div class="practice-card__time">Время: перед сном · 2 минуты</div>
           <p>Ляг, закрой глаза. Вспомни три хороших события за день — даже самых маленьких. Скажи (мысленно):</p>
           <blockquote>«Благодарю Род мой за этот день. За уроки, за радости, за силу пройти через трудности. Пусть сон мой будет крепким, а Навь — светлой. Слава Роду!»</blockquote>
           <p><strong>Род</strong> — верховный бог славян, создатель всего сущего. Обращение к Роду перед сном — это связь с предками, которые оберегают тебя даже во сне.</p>
         </div>
 
-        <h2><span>💡</span> Почему это работает</h2>
+        <h2 id="why"><span aria-hidden="true">💡</span> Почему это работает</h2>
         <p>Эти практики — не религия и не эзотерика. Это <strong>осознанные привычки</strong>, которые делают три вещи:</p>
         <p>1. <strong>Структурируют день</strong> — утро-день-вечер получают ритуальные точки опоры.</p>
         <p>2. <strong>Переключают внимание</strong> — с автопилота на осознанность.</p>
         <p>3. <strong>Соединяют с традицией</strong> — ты делаешь то, что делали десятки поколений до тебя.</p>
         <p>Попробуй хотя бы одну практику в течение недели. Увидишь результат — добавь вторую. Так постепенно мудрость предков станет частью твоей жизни.</p>
 
-        <blockquote>Больше практик, разборов и обрядов — в <a href="https://t.me/nasledieariev" target="_blank" style="color:var(--gold)">Telegram-канале «Наследие Ариев»</a>. Подписывайся — знание должно быть живым.</blockquote>
+        <blockquote>Больше практик, разборов и обрядов — в <a href="https://t.me/nasledieariev" target="_blank" rel="noopener">Telegram-канале «Наследие Ариев»</a>. Подписывайся — знание должно быть живым.</blockquote>
 
         <div class="article-nav">
           <a href="blog.html" class="btn btn--ghost">← Все статьи</a>
           <a href="https://t.me/nasledieariev" target="_blank" class="btn btn--primary">Подписаться на Telegram →</a>
         </div>
 
-      </div>
+      </article>
     </div>
   </main>
 
