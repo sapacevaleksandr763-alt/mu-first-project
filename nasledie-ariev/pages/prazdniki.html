@@ -45,6 +45,19 @@
     @media(max-width:600px){
       .fest-card{grid-template-columns:1fr;gap:8px}
     }
+
+    .menologion{margin-bottom:48px;scroll-margin-top:88px}
+    .menologion h2{font-family:var(--font-head);font-size:clamp(1.35rem,3vw,2rem);margin-bottom:10px}
+    .menologion p{color:var(--text-muted);line-height:1.6}
+    .menologion a{text-decoration:underline;text-underline-offset:3px}
+    .menologion a:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
+    .menologion__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:20px 0}
+    .menologion__month{padding:16px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius)}
+    .menologion__month h3{font-family:var(--font-head);margin-bottom:6px}
+    .menologion__month li{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--border)}
+    .menologion__month li span{color:var(--text-muted);font-variant-numeric:tabular-nums}
+    .menologion__month li a{display:flex;align-items:center;min-height:44px}
+    .menologion__note{font-size:.875rem}
   </style>
 </head>
 <!-- Yandex.Metrika counter -->
@@ -96,6 +109,102 @@
         <div class="next-fest__date" id="nfDate"></div>
         <div class="next-fest__days" id="nfDays"></div>
       </div>
+
+      <section class="menologion" id="mesyatseslov" aria-labelledby="mesyatseslov-title">
+        <h2 id="mesyatseslov-title">Праздники по месяцеслову ССО СРВ</h2>
+        <p>Даты приведены по <a href="https://rodnovery.ru/mesyatseslov">Союзу славянских общин</a> и могут отличаться от дат в календаре ниже. Название праздника ведёт к его описанию в источнике.</p>
+        <div class="menologion__grid">
+          <section class="menologion__month">
+            <h3>Январь</h3>
+            <ul>
+              <li><span>1</span><a href="https://rodnovery.ru/mesyatseslov/novyj-god">Новый год</a></li>
+              <li><span>6</span><a href="https://rodnovery.ru/mesyatseslov/vodosvyatie">Водосвятие</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Февраль</h3>
+            <ul>
+              <li><span>2</span><a href="https://rodnovery.ru/mesyatseslov/gromnitsa">Громница</a></li>
+              <li><span>11</span><a href="https://rodnovery.ru/mesyatseslov/velesov-den">Велесов день</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Март</h3>
+            <ul>
+              <li><span>1</span><a href="https://rodnovery.ru/mesyatseslov/zaklichki">Весенние заклички</a></li>
+              <li><span>24</span><a href="https://rodnovery.ru/mesyatseslov/komoeditsa-maslenitsa">Комоедица (Ярилин день)</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Апрель</h3>
+            <ul>
+              <li><span>22</span><a href="https://rodnovery.ru/mesyatseslov/krasnaya-gorka">Красная горка</a></li>
+              <li><span>22</span><a href="https://rodnovery.ru/mesyatseslov/lelnik">Лельник</a></li>
+              <li><span>23</span><a href="https://rodnovery.ru/mesyatseslov/yarilo-veshnij">Ярило Вешний</a></li>
+              <li><span>30</span><a href="https://rodnovery.ru/mesyatseslov/rodonitsa">Родоница</a></li>
+              <li><span>30</span><a href="https://rodnovery.ru/mesyatseslov/zhivin-den">Живин день</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Май</h3>
+            <ul>
+              <li><span>10</span><a href="https://rodnovery.ru/mesyatseslov/den-zemli-rusalnyj-den">День Земли</a></li>
+              <li><span>31</span><a href="https://rodnovery.ru/mesyatseslov/rusali">Русальи</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Июнь</h3>
+            <ul>
+              <li><span>5</span><a href="https://rodnovery.ru/mesyatseslov/semik">Семик</a></li>
+              <li><span>24</span><a href="https://rodnovery.ru/mesyatseslov/kupalo">Купало</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Июль</h3>
+            <ul>
+              <li><span>20</span><a href="https://rodnovery.ru/mesyatseslov/perunov-den">Перунов день</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Август</h3>
+            <ul>
+              <li><span>7</span><a href="https://rodnovery.ru/mesyatseslov/spozhinki">Спожинки</a></li>
+              <li><span>18</span><a href="https://rodnovery.ru/mesyatseslov/khoroyar">Хорояр</a></li>
+              <li><span>30 или 31</span><a href="https://rodnovery.ru/mesyatseslov/postrigi">Постриги</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Сентябрь</h3>
+            <ul>
+              <li><span>8</span><a href="https://rodnovery.ru/mesyatseslov/rozhanitsy">Рожаницы</a></li>
+              <li><span>24</span><a href="https://rodnovery.ru/mesyatseslov/radogoshch">Радогощь</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Октябрь</h3>
+            <ul>
+              <li><span>22</span><a href="https://rodnovery.ru/mesyatseslov/dedy">Деды</a></li>
+              <li><span>28</span><a href="https://rodnovery.ru/mesyatseslov/mokosh">Мокошь</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Ноябрь</h3>
+            <ul>
+              <li><span>21</span><a href="https://rodnovery.ru/mesyatseslov/marena">Марена</a></li>
+            </ul>
+          </section>
+          <section class="menologion__month">
+            <h3>Декабрь</h3>
+            <ul>
+              <li><span>6</span><a href="https://rodnovery.ru/mesyatseslov/moroz">Мороз</a></li>
+              <li><span>21</span><a href="https://rodnovery.ru/mesyatseslov/korochun">Корочун</a></li>
+              <li><span>22</span><a href="https://rodnovery.ru/mesyatseslov/kolyada">Коляда</a></li>
+              <li><span>31</span><a href="https://rodnovery.ru/mesyatseslov/shchedrets">Щедрец</a></li>
+            </ul>
+          </section>
+        </div>
+        <p class="menologion__note">Для осенних Дедов и Мокоши источник указывает ориентиры: ближайшую субботу к 22 октября и ближайшую пятницу к 28 октября. Для Постригов в оглавлении и списке источника даны разные даты.</p>
+      </section>
 
       <div id="monthsContainer"></div>
 
