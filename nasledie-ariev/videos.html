@@ -201,6 +201,10 @@
     }
 
     .playlist__item {
+      min-width: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
       background: var(--bg-2);
       border: 1px solid rgba(201, 168, 76, 0.15);
       border-radius: var(--radius);
@@ -216,18 +220,21 @@
       transform: translateY(-3px);
     }
 
+    .playlist__item:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
     .playlist__item.active {
       background: var(--bg-3);
     }
 
     .playlist__thumb {
+      display: block;
       position: relative;
       width: 100%;
       padding-top: 65%;
       background: #000;
     }
 
-    .playlist__thumb video {
+    .playlist__thumb img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -258,10 +265,12 @@
     }
 
     .playlist__label {
+      display: block;
       padding: 12px 14px;
     }
 
     .playlist__name {
+      display: block;
       font-family: 'Cinzel', serif;
       font-size: 0.82rem;
       color: var(--text);
@@ -269,6 +278,7 @@
     }
 
     .playlist__desc {
+      display: block;
       font-size: 0.75rem;
       color: var(--muted);
     }
@@ -369,13 +379,13 @@
 
     <!-- главный плеер -->
     <div class="player">
-      <video id="mainVideo" controls playsinline preload="metadata">
+      <video id="mainVideo" controls playsinline preload="none" poster="images/video-posters/video1.webp">
         <source src="videos/video1.mp4" type="video/mp4" />
       </video>
       <div class="player__info">
         <div>
           <div class="player__title" id="mainTitle">Ролик 1</div>
-          <div class="player__num" id="mainNum">Видео 1 из 3</div>
+          <div class="player__num" id="mainNum">Видео 1 из 9</div>
         </div>
         <a href="https://t.me/nasledieariev" target="_blank" class="player__share">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.67-1.72 8.1c-.13.58-.47.72-.95.45l-2.63-1.94-1.27 1.22c-.14.14-.26.26-.53.26l.19-2.67 4.84-4.37c.21-.19-.05-.29-.32-.1L8.16 14.67l-2.57-.8c-.56-.17-.57-.56.12-.83l10.04-3.87c.47-.17.88.11.18.5z"/></svg>
@@ -421,29 +431,39 @@
 
     // рендер плейлиста
     videos.forEach((v, i) => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('aria-pressed', String(i === 0));
       item.className = 'playlist__item' + (i === 0 ? ' active' : '');
       item.innerHTML = `
-        <div class="playlist__thumb">
-          <video src="${v.src}" preload="metadata" muted></video>
-          <div class="playlist__play">${playIcon}</div>
-        </div>
-        <div class="playlist__label">
-          <div class="playlist__name">${v.title}</div>
-          <div class="playlist__desc">${v.desc}</div>
-        </div>`;
+        <span class="playlist__thumb">
+          <img src="${posterFor(i)}" width="480" height="312" loading="lazy" decoding="async" alt="" />
+          <span class="playlist__play">${playIcon}</span>
+        </span>
+        <span class="playlist__label">
+          <span class="playlist__name">${v.title}</span>
+          <span class="playlist__desc">${v.desc}</span>
+        </span>`;
       item.addEventListener('click', () => switchVideo(i, item));
       playlist.appendChild(item);
     });
 
+    function posterFor(index) {
+      return `images/video-posters/video${index + 1}.webp`;
+    }
+
     function switchVideo(index, el) {
-      document.querySelectorAll('.playlist__item').forEach(i => i.classList.remove('active'));
-      el.classList.add('active');
+      playlist.querySelectorAll('.playlist__item').forEach(item => {
+        const active = item === el;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
       const v = videos[index];
+      mainVideo.poster = posterFor(index);
       mainVideo.src = v.src;
       mainTitle.textContent = v.title;
       mainNum.textContent   = `Видео ${index + 1} из ${videos.length}`;
-      mainVideo.play();
+      mainVideo.play().catch(() => { /* Keep native controls available if playback is blocked. */ });
       mainVideo.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
