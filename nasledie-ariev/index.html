@@ -389,6 +389,18 @@
       .stats-grid{grid-template-columns:repeat(2,1fr)}
       .az-cell__n{display:none}
     }
+
+    .reading-topics{margin-top:42px;padding-top:28px;border-top:1px solid var(--border)}
+    .reading-topics h3{font-family:var(--font-head);font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:6px}
+    .reading-topics p{color:var(--text-muted);margin-bottom:16px}
+    .reading-topics__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
+    .reading-topics__group{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius)}
+    .reading-topics summary{padding:12px;min-height:44px;font-weight:700;cursor:pointer}
+    .reading-topics ul{padding:0 12px 8px}
+    .reading-topics li a{display:flex;align-items:center;min-height:44px;padding:7px 0;border-top:1px solid var(--border);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    .reading-topics :is(a,summary):focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
+    @media(max-width:900px){.reading-topics__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.reading-topics__grid{grid-template-columns:1fr}}
   </style>
 </head>
 <!-- Yandex.Metrika counter -->
@@ -561,6 +573,54 @@
           <span class="explore-card__arrow">→</span>
         </a>
       </div>
+      <section class="reading-topics" id="rodogoria" aria-labelledby="rodogoria-title">
+        <h3 id="rodogoria-title">Материалы «Родогорья»</h3>
+        <p>Выбери раздел и открой нужную рубрику на сайте «Родогорье».</p>
+        <div class="reading-topics__grid">
+        <details class="reading-topics__group">
+          <summary>Самопознание</summary>
+          <ul>
+            <li><a href="https://rodogoria.com/parapsihologiya/">Парапсихология</a></li>
+            <li><a href="https://rodogoria.com/bioenergetika/">Биоэнергетика</a></li>
+            <li><a href="https://rodogoria.com/astrologiya/">Астрология</a></li>
+            <li><a href="https://rodogoria.com/numerologiya/">Нумерология</a></li>
+            <li><a href="https://rodogoria.com/yasnovidenie/">Ясновидение</a></li>
+            <li><a href="https://rodogoria.com/hroniki-arkanov-taro/">Хроники Арканов Таро</a></li>
+          </ul>
+        </details>
+        <details class="reading-topics__group">
+          <summary>Оздоровление</summary>
+          <ul>
+            <li><a href="https://rodogoria.com/duhovnye-praktiki/">Духовные практики</a></li>
+            <li><a href="https://rodogoria.com/celitelstvo/">Целительство</a></li>
+            <li><a href="https://rodogoria.com/sakralnaya-fiziologiya/">Сакральная физиология</a></li>
+            <li><a href="https://rodogoria.com/slavyanskaya-banya/">Славянская баня</a></li>
+          </ul>
+        </details>
+        <details class="reading-topics__group">
+          <summary>Наследие предков</summary>
+          <ul>
+            <li><a href="https://rodogoria.com/drevnie-tsivilizatsii/">Древние цивилизации</a></li>
+            <li><a href="https://rodogoria.com/drevnie-znaniya-i-tehnologii/">Древние знания и технологии</a></li>
+            <li><a href="https://rodogoria.com/slavic-mythology/">Славянская мифология</a></li>
+            <li><a href="https://rodogoria.com/slavic-culture/">Славянская культура</a></li>
+            <li><a href="https://rodogoria.com/obryady-i-traditsii/">Обряды и традиции</a></li>
+            <li><a href="https://rodogoria.com/oberegi/">Обереги</a></li>
+            <li><a href="https://rodogoria.com/shamanizm/">Шаманизм</a></li>
+            <li><a href="https://rodogoria.com/drevnie-kalendari-chelovechestva/">Древние календари человечества</a></li>
+            <li><a href="https://rodogoria.com/paleontologiya-i-geologiya/">Палеонтология и геология</a></li>
+          </ul>
+        </details>
+        <details class="reading-topics__group">
+          <summary>Библиотека</summary>
+          <ul>
+            <li><a href="https://rodogoria.com/books/">Старопечатные книги</a></li>
+            <li><a href="https://rodogoria.com/maps/">Старинные карты</a></li>
+          </ul>
+        </details>
+        </div>
+      </section>
+
     </div>
   </section>
 
